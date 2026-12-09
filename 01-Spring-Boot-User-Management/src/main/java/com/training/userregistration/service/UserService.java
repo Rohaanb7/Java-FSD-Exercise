@@ -5,69 +5,58 @@ import com.training.userregistration.dto.UpdateUserRequest;
 import com.training.userregistration.dto.UserResponse;
 import com.training.userregistration.exception.DuplicateEmailException;
 import com.training.userregistration.exception.ResourceNotFoundException;
+import com.training.userregistration.model.Status;
 import com.training.userregistration.model.User;
+import com.training.userregistration.repository.UserRepository;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
 @Service
 public class UserService {
 
-    // Temporary in-memory storage. Data is lost when the application stops.
-    private final List<User> users = new ArrayList<>();
-
+    private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
-    private int nextId = 1;
 
-    public UserService(PasswordEncoder passwordEncoder) {
+    public UserService(UserRepository userRepository, PasswordEncoder passwordEncoder) {
+        this.userRepository = userRepository;
         this.passwordEncoder = passwordEncoder;
     }
 
     public UserResponse register(RegisterRequest request) {
         String email = normalizeEmail(request.getEmail());
 
-        boolean emailExists = users.stream()
-                .anyMatch(user -> user.getEmail().equalsIgnoreCase(email));
-
-        if (emailExists) {
+        if (userRepository.existsByEmailIgnoreCase(email)) {
             throw new DuplicateEmailException("An account with this email already exists");
         }
 
         User user = new User(
-                nextId++,
                 request.getFirstName().trim(),
                 request.getLastName().trim(),
                 email,
                 passwordEncoder.encode(request.getPassword()),
-                request.getMobileNumber()
+                request.getMobileNumber(),
+                Status.ACTIVE
         );
 
-        users.add(user);
-        return toResponse(user);
+        return toResponse(userRepository.save(user));
     }
 
     public List<UserResponse> getAllUsers() {
-        return users.stream()
-                .map(this::toResponse)
-                .toList();
+        return userRepository.findAll().stream().map(this::toResponse).toList();
     }
 
-    public UserResponse getUserById(Integer id) {
+    public UserResponse getUserById(String id) {
         return toResponse(findUser(id));
     }
 
-    public UserResponse updateUser(Integer id, UpdateUserRequest request) {
+    public UserResponse updateUser(String id, UpdateUserRequest request) {
         User user = findUser(id);
         String email = normalizeEmail(request.getEmail());
 
-        boolean emailUsedByAnotherUser = users.stream()
-                .anyMatch(existing -> existing.getEmail().equalsIgnoreCase(email)
-                        && !existing.getId().equals(id));
-
-        if (emailUsedByAnotherUser) {
+        if (userRepository.existsByEmailIgnoreCaseAndIdNot(email, id)) {
             throw new DuplicateEmailException("That email is already used by another user");
         }
 
@@ -75,19 +64,18 @@ public class UserService {
         user.setLastName(request.getLastName().trim());
         user.setEmail(email);
         user.setMobileNumber(request.getMobileNumber());
+        user.setStatus(request.getStatus());
 
-        return toResponse(user);
+        return toResponse(userRepository.save(user));
     }
 
-    public void deleteUser(Integer id) {
+    public void deleteUser(String id) {
         User user = findUser(id);
-        users.remove(user);
+        userRepository.delete(user);
     }
 
-    private User findUser(Integer id) {
-        return users.stream()
-                .filter(user -> user.getId().equals(id))
-                .findFirst()
+    private User findUser(String id) {
+        return userRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("User not found with id: " + id));
     }
 
@@ -96,13 +84,7 @@ public class UserService {
     }
 
     private UserResponse toResponse(User user) {
-        // Password is intentionally excluded from all API responses.
-        return new UserResponse(
-                user.getId(),
-                user.getFirstName(),
-                user.getLastName(),
-                user.getEmail(),
-                user.getMobileNumber()
-        );
+        return new UserResponse(user.getId(), user.getFirstName(), user.getLastName(),
+                user.getEmail(), user.getMobileNumber(), user.getStatus());
     }
 }
