@@ -18,6 +18,7 @@ buildNumber.properties
 *.iws
 *.ipr
 out/
+**/out/
 
 # VS Code
 .vscode/

@@ -1,0 +1,201 @@
+
+================================================================================
+                     CHENNAI RIDE APP - SIMULATED DAY                           
+================================================================================
+[08:30] Seeded 5 customers and 10 captains across Chennai.
+  KYC Pending Captain: Ganesan P.
+  Short-Trip Captain : Ramesh V. (max 12 km)
+  High-Dues Captain  : Murugan S. (dues ₹465.00)
+
+--- [1] 09:10 AM Fare Estimates: Egmore -> Tambaram (Morning Peak) ---
+  Bike         | 24.00 km | 52 min | Surge 1.1x | Est. Fare ₹177.08 (incl. GST ₹185.93)
+  Auto         | 24.00 km | 66 min | Surge 1.1x | Est. Fare ₹390.46 (incl. GST ₹409.98)
+  Cab Economy  | 24.00 km | 45 min | Surge 1.1x | Est. Fare ₹498.80 (incl. GST ₹523.74)
+  Cab Premium  | 24.00 km | 45 min | Surge 1.1x | Est. Fare ₹714.92 (incl. GST ₹750.67)
+
+--- [2] 09:15 AM Happy Path: Arun (Egmore -> Tambaram, Cab Economy, Wallet) ---
+Offer Log:
+  * Skipped Ganesan P. (CAP-2008): KYC pending
+  * Offered Ramesh V. (CAP-2005, 0.00 km away) -> REJECTED (trip 24.0 km > preferred 12.0 km)
+  * Offered Senthil N. (CAP-2006, 4.54 km away) -> ACCEPTED (ETA 15 min)
+Timeline for RIDE-5001:
+  [09:15] Requested         - Booked Cab Economy from Egmore to Tambaram (Surge 1.1x, Est ₹523.74)
+  [09:15] Captain Assigned  - Assigned Senthil N. (TN-07-LM-6602), ETA 15 min
+  [09:30] Captain Arrived   - Captain arrived at Egmore
+  [09:31] In Progress       - OTP verified; trip started to Tambaram (wait 1 min)
+  [10:16] In Progress       - Reached drop point Tambaram
+  [10:16] Completed         - Paid ₹523.74 via Wallet
+---- Fare Receipt (RIDE-5001 | Cab Economy | 24.00 km | 45 min) ----
+  Base + Distance + Time (min Cab Economy) : ₹453.45
+  Waiting (1 min, first 3 free)      : ₹0.00
+  Surge (1.1x)                        : ₹45.35
+  Night Charge (0%)                   : ₹0.00
+  Trip Fare                           : ₹498.80
+  Subtotal                            : ₹498.80
+  GST (5%)                            : ₹24.94
+  TOTAL                               : ₹523.74
+------------------------------------------------------------
+
+--- [3] 10:50 AM Captain Rejection by Preferred Distance: Divya (Egmore -> Chromepet) ---
+Assigned Captain after rejection: Deepak R.
+  * Skipped Senthil N. (CAP-2006): too far (24.0 km at Tambaram)
+  * Skipped Ganesan P. (CAP-2008): KYC pending
+  * Offered Ramesh V. (CAP-2005, 0.00 km away) -> REJECTED (trip 18.4 km > preferred 12.0 km)
+  * Offered Deepak R. (CAP-2007, 7.17 km away) -> ACCEPTED (ETA 23 min)
+Completed RIDE-5002 | Total: ₹403.21
+
+--- [4] 12:00 PM Late Cancellation: Karthik cancels 4 min after assignment ---
+Cancelled RIDE-5003 cleanly; deferred fee recorded: ₹20.00 (Customer outstanding total: ₹20.00)
+
+--- [5] 12:15 PM No-Show & Deferred Fee Recovery: Karthik ---
+No-show cancel RIDE-5004: deferred fee ₹50.00 -> Total carried forward for Karthik: ₹70.00
+---- Fare Receipt (RIDE-5005 | Bike | 2.40 km | 5 min) ----
+  Base + Distance + Time (min Bike) : ₹29.49
+  Waiting (0 min, first 3 free)      : ₹0.00
+  Surge (1.0x)                        : ₹0.00
+  Night Charge (0%)                   : ₹0.00
+  Trip Fare                           : ₹29.49
+  Previous Cancellation/No-Show Fees  : ₹70.00
+  Subtotal                            : ₹99.49
+  GST (5%)                            : ₹4.97
+  TOTAL                               : ₹104.46
+------------------------------------------------------------
+
+--- [6] 01:00 PM OTP Verification (2 Wrong -> Right, and 3 Wrong -> Auto-Cancel) ---
+  Caught InvalidOtpException: Invalid OTP entered. Attempts left: 2
+  Caught InvalidOtpException: Invalid OTP entered. Attempts left: 1
+Ride RIDE-5006 succeeded after valid OTP | Total: ₹113.23
+  Caught InvalidOtpException (RIDE-5007): Invalid OTP entered. Attempts left: 2
+  Caught InvalidOtpException (RIDE-5007): Invalid OTP entered. Attempts left: 1
+  Caught InvalidOtpException (RIDE-5007): Incorrect OTP (3 attempts exhausted); ride auto-cancelled
+Ride RIDE-5007 final status: CANCELLED (Reason: OTP_FAILED, Fee: ₹0.00)
+
+--- [7] 02:00 PM Mid-Trip Change Destination & End Early ---
+  Second changeDestination blocked cleanly: Destination can only be changed once per ride
+Changed-destination ride RIDE-5008 completed: 10.37 km, ₹335.36
+Ended-early ride RIDE-5009 stopped at En-route near Adyar: 2.85 km billed, Total: ₹33.33
+
+--- [8] 03:05 PM UPI Bank Outage -> PAYMENT_PENDING -> Refusal -> Cash Retry ---
+After UPI outage attempt, status = PAYMENT_PENDING (Total due: ₹69.85)
+  New booking refused cleanly: Suresh Babu has an unpaid ride (RIDE-5010) pending payment
+After Cash retry, RIDE-5010 status = COMPLETED
+
+--- [9] 04:00 PM Cash Dues Threshold (> Rs. 500 Skip) ---
+Murugan S. collected cash -> dues now ₹504.73 (blockedForCash=true)
+Next cash ride assigned to: Selvam M.
+  * Skipped Murugan S. (CAP-2003): blocked for cash rides (owes ₹504.73)
+  * Offered Selvam M. (CAP-2004, 0.00 km away) -> ACCEPTED (ETA 1 min)
+
+--- [10] 11:30 PM Night Ride with FIRSTRIDE Coupon: Arun (Tambaram -> Chromepet) ---
+---- Fare Receipt (RIDE-5013 | Cab Economy | 5.82 km | 9 min) ----
+  Base + Distance + Time (min Cab Economy) : ₹144.99
+  Waiting (0 min, first 3 free)      : ₹0.00
+  Surge (1.0x)                        : ₹0.00
+  Night Charge (20%)                   : ₹29.00
+  Trip Fare                           : ₹173.99
+  Coupon (FIRSTRIDE)                  : - ₹50.00
+  Subtotal                            : ₹123.99
+  GST (5%)                            : ₹6.20
+  TOTAL                               : ₹130.19
+------------------------------------------------------------
+
+--- [11] 11:55 PM Ratings, Leaderboard & Flagged Captains ---
+Captain Leaderboard:
+  Prakash K.     (CAP-2002) | Avg: 5.00 (2 ratings) | Acceptance: 100%
+  Selvam M.      (CAP-2004) | Avg: 5.00 (2 ratings) | Acceptance: 100%
+  Senthil N.     (CAP-2006) | Avg: 5.00 (2 ratings) | Acceptance: 100%
+  Deepak R.      (CAP-2007) | Avg: 5.00 (1 ratings) | Acceptance: 100%
+  Aravind D.     (CAP-2010) | Avg: 5.00 (1 ratings) | Acceptance: 100%
+  Murugan S.     (CAP-2003) | Avg: 3.57 (7 ratings) | Acceptance: 100%
+  Vignesh R.     (CAP-2001) | Avg: 0.00 (0 ratings) | Acceptance: 0%
+  Ramesh V.      (CAP-2005) | Avg: 0.00 (0 ratings) | Acceptance: 0%
+  Ganesan P.     (CAP-2008) | Avg: 0.00 (0 ratings) | Acceptance: 0%
+  Balaji T.      (CAP-2009) | Avg: 0.00 (0 ratings) | Acceptance: 100%
+Flagged Captains (< 4.0 with >= 5 ratings):
+  [FLAGGED] Murugan S. (CAP-2003) avg=3.57 (7 ratings)
+
+Sample Customer Notification Log (WhatsApp/SMS/Push):
+Notifications for Arun Kumar (CUS-1001):
+  [09:15][PUSH -> Arun Kumar (CUS-1001)][RIDE_BOOKED] RIDE-5001 requested from Egmore to Tambaram
+  [09:15][PUSH -> Arun Kumar (CUS-1001)][CAPTAIN_ASSIGNED] Senthil N. (TN-07-LM-6602) assigned for RIDE-5001
+  [09:15][SMS -> Arun Kumar (CUS-1001)][CAPTAIN_ASSIGNED] Senthil N. (TN-07-LM-6602) assigned for RIDE-5001
+  [09:15][WHATSAPP -> Arun Kumar (CUS-1001)][CAPTAIN_ASSIGNED] Senthil N. (TN-07-LM-6602) assigned for RIDE-5001
+  [09:30][PUSH -> Arun Kumar (CUS-1001)][CAPTAIN_ARRIVED] Senthil N. has arrived at Egmore
+  [09:31][PUSH -> Arun Kumar (CUS-1001)][RIDE_STARTED] RIDE-5001 started towards Tambaram
+  [09:31][WHATSAPP -> Arun Kumar (CUS-1001)][RIDE_STARTED] RIDE-5001 started towards Tambaram
+  [10:16][PUSH -> Arun Kumar (CUS-1001)][PAYMENT_SUCCESS] RIDE-5001: Paid ₹523.74 from wallet (remaining balance: ₹976.26)
+  [10:16][SMS -> Arun Kumar (CUS-1001)][PAYMENT_SUCCESS] RIDE-5001: Paid ₹523.74 from wallet (remaining balance: ₹976.26)
+  [10:16][WHATSAPP -> Arun Kumar (CUS-1001)][PAYMENT_SUCCESS] RIDE-5001: Paid ₹523.74 from wallet (remaining balance: ₹976.26)
+  [10:16][PUSH -> Arun Kumar (CUS-1001)][RIDE_COMPLETED] RIDE-5001 completed. Total paid: ₹523.74
+  [10:16][SMS -> Arun Kumar (CUS-1001)][RIDE_COMPLETED] RIDE-5001 completed. Total paid: ₹523.74
+  [10:16][WHATSAPP -> Arun Kumar (CUS-1001)][RIDE_COMPLETED] RIDE-5001 completed. Total paid: ₹523.74
+  [23:30][PUSH -> Arun Kumar (CUS-1001)][RIDE_BOOKED] RIDE-5013 requested from Tambaram to Chromepet
+  [23:30][PUSH -> Arun Kumar (CUS-1001)][CAPTAIN_ASSIGNED] Senthil N. (TN-07-LM-6602) assigned for RIDE-5013
+  [23:30][SMS -> Arun Kumar (CUS-1001)][CAPTAIN_ASSIGNED] Senthil N. (TN-07-LM-6602) assigned for RIDE-5013
+  [23:30][WHATSAPP -> Arun Kumar (CUS-1001)][CAPTAIN_ASSIGNED] Senthil N. (TN-07-LM-6602) assigned for RIDE-5013
+  [23:31][PUSH -> Arun Kumar (CUS-1001)][CAPTAIN_ARRIVED] Senthil N. has arrived at Tambaram
+  [23:31][PUSH -> Arun Kumar (CUS-1001)][RIDE_STARTED] RIDE-5013 started towards Chromepet
+  [23:31][WHATSAPP -> Arun Kumar (CUS-1001)][RIDE_STARTED] RIDE-5013 started towards Chromepet
+  [23:40][PUSH -> Arun Kumar (CUS-1001)][PAYMENT_SUCCESS] RIDE-5013: Paid ₹130.19 from wallet (remaining balance: ₹846.07)
+  [23:40][SMS -> Arun Kumar (CUS-1001)][PAYMENT_SUCCESS] RIDE-5013: Paid ₹130.19 from wallet (remaining balance: ₹846.07)
+  [23:40][WHATSAPP -> Arun Kumar (CUS-1001)][PAYMENT_SUCCESS] RIDE-5013: Paid ₹130.19 from wallet (remaining balance: ₹846.07)
+  [23:40][PUSH -> Arun Kumar (CUS-1001)][RIDE_COMPLETED] RIDE-5013 completed. Total paid: ₹130.19
+  [23:40][SMS -> Arun Kumar (CUS-1001)][RIDE_COMPLETED] RIDE-5013 completed. Total paid: ₹130.19
+  [23:40][WHATSAPP -> Arun Kumar (CUS-1001)][RIDE_COMPLETED] RIDE-5013 completed. Total paid: ₹130.19
+
+--- [12] 11:59 PM End-of-Day Report ---
+================================================================================
+                          END-OF-DAY EARNINGS REPORT                            
+================================================================================
+  Senthil N.     (CAP-2006) | Rides: 2 | Ride Earn: ₹498.23   | Fee Earn: ₹0.00    | Total Earn: ₹498.23   | Cash: ₹0.00     | Digital: ₹653.93  
+  Deepak R.      (CAP-2007) | Rides: 1 | Ride Earn: ₹307.21   | Fee Earn: ₹0.00    | Total Earn: ₹307.21   | Cash: ₹0.00     | Digital: ₹403.21  
+  Prakash K.     (CAP-2002) | Rides: 2 | Ride Earn: ₹48.98    | Fee Earn: ₹16.00   | Total Earn: ₹64.98    | Cash: ₹0.00     | Digital: ₹137.79  
+  Balaji T.      (CAP-2009) | Rides: 0 | Ride Earn: ₹0.00     | Fee Earn: ₹40.00   | Total Earn: ₹40.00    | Cash: ₹0.00     | Digital: ₹0.00    
+  Selvam M.      (CAP-2004) | Rides: 2 | Ride Earn: ₹181.40   | Fee Earn: ₹0.00    | Total Earn: ₹181.40   | Cash: ₹124.86   | Digital: ₹113.23  
+  Aravind D.     (CAP-2010) | Rides: 1 | Ride Earn: ₹255.51   | Fee Earn: ₹0.00    | Total Earn: ₹255.51   | Cash: ₹0.00     | Digital: ₹335.36  
+  Murugan S.     (CAP-2003) | Rides: 2 | Ride Earn: ₹127.12   | Fee Earn: ₹0.00    | Total Earn: ₹127.12   | Cash: ₹166.85   | Digital: ₹0.00    
+--------------------------------------------------------------------------------
+Captain Dues Balances:
+  Murugan S.     (CAP-2003): Dues Owed = ₹504.73 [BLOCKED FOR CASH]
+  Selvam M.      (CAP-2004): Dues Owed = ₹29.73 
+--------------------------------------------------------------------------------
+  Total Paid by Customers : ₹1,935.23
+  Total Captain Earnings  : ₹1,474.45
+  Total Platform Comm.    : ₹368.62
+  Total GST (5%)          : ₹92.16
+  Cash / Digital Split    : ₹291.71 cash + ₹1,643.52 digital
+  Books balanced          : YES
+================================================================================
+
+================ RUNNING SELF-CHECK SUITE ================
+  [PASS] 1. Money.of("10.005") rounds to Rs. 10.01
+  [PASS] 2. Money.of(10).minus(Money.of(20)) throws IllegalArgumentException
+  [PASS] 3. Non-TN plate throws IllegalArgumentException
+  [PASS] 4. Bike 1 km, 3 min hits minimum fare Rs. 25.00
+  [PASS] 5. Worked Example 1 subtotal 227.50, GST 11.38, total 238.88
+  [PASS] 6. Worked Example 2 total Rs. 178.00 (subtotal 169.52, GST 8.48)
+  [PASS] 6b. Worked Example 3 splits cash (dues Rs. 62.38, books balanced)
+  [PASS] 7. Surge peak + hotspot + 4 open + 2 free => 1.8
+  [PASS] 8. Surge non-peak + 0 free captains => 1.5
+  [PASS] 9. Booking while active ride exists throws ActiveRideExistsException
+  [PASS] 10. 4 passengers on Auto throws InvalidBookingException
+  [PASS] 11. Calling start() while CAPTAIN_ASSIGNED throws InvalidRideStatusException
+  [PASS] 12. Cancelling IN_PROGRESS ride throws InvalidRideStatusException
+  [PASS] 13. Third wrong OTP auto-cancels with OTP_FAILED and Rs. 0 fee
+  [PASS] 14. Changing destination twice throws InvalidRideStatusException
+  [PASS] 15. Customer cancel within 2 min incurs Rs. 0.00 fee
+  [PASS] 16. Wallet Rs. 50 vs Rs. 238.88 throws InsufficientWalletBalanceException; balance unchanged
+  [PASS] 17. Paying a COMPLETED ride again throws InvalidRideStatusException
+  [PASS] 18. Captain with Rs. 540 dues is ineligible for cash ride
+  [PASS] 19. Captain on a ride calling goOffline() throws CaptainBusyException
+  [PASS] 20. Rating a cancelled ride throws InvalidRideStatusException
+  [PASS] 21. SmsNotifier.handles(RIDE_STARTED) is false
+  [PASS] 22. Another customer requesting OTP throws IllegalArgumentException
+  [PASS] 23. customer.getRideHistory().add(...) throws UnsupportedOperationException
+  [PASS] 24. Money.of(20).equals(Money.of("20.00")) is true
+  [PASS] 25. EarningsService.isBalanced() is true
+  [PASS] 26. CabPremium multilevel inheritance & speed override (42 km/h, luggage 4, AC)
+  [PASS] 27. Outside Chennai Metro throws OutOfServiceAreaException
+  [PASS] 28. WhatsAppNotifier handles RIDE_STARTED via Notifier interface (OCP)
+Self-Check Summary: 29 PASSED, 0 FAILED (Total 29)
+=========================================================
