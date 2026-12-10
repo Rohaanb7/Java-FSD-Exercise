@@ -1,10 +1,17 @@
 package com.training.employeemanagement.model;
 
+import org.springframework.data.annotation.Id;
+import org.springframework.data.mongodb.core.mapping.Document;
+
 import java.time.LocalDate;
 import java.util.List;
 
+@Document(collection = "employees")
 public class Employee {
-    private Integer employeeId;
+
+    @Id
+    private String employeeId;
+
     private String firstName;
     private String lastName;
     private String email;
@@ -20,15 +27,15 @@ public class Employee {
     private List<String> skills;
     private String pinCode;
     private String address;
+    private Status status = Status.ACTIVE;
 
     public Employee() {}
 
-    public Employee(Integer employeeId, String firstName, String lastName, String email,
+    public Employee(String firstName, String lastName, String email,
                     String mobileNumber, LocalDate dateOfBirth, String gender,
                     String department, String designation, Double salary,
                     LocalDate joiningDate, String employmentType, Integer experience,
-                    List<String> skills, String pinCode, String address) {
-        this.employeeId = employeeId;
+                    List<String> skills, String pinCode, String address, Status status) {
         this.firstName = firstName;
         this.lastName = lastName;
         this.email = email;
@@ -44,10 +51,11 @@ public class Employee {
         this.skills = skills == null ? List.of() : List.copyOf(skills);
         this.pinCode = pinCode;
         this.address = address;
+        this.status = status == null ? Status.ACTIVE : status;
     }
 
-    public Integer getEmployeeId() { return employeeId; }
-    public void setEmployeeId(Integer employeeId) { this.employeeId = employeeId; }
+    public String getEmployeeId() { return employeeId; }
+    public void setEmployeeId(String employeeId) { this.employeeId = employeeId; }
     public String getFirstName() { return firstName; }
     public void setFirstName(String firstName) { this.firstName = firstName; }
     public String getLastName() { return lastName; }
@@ -78,4 +86,6 @@ public class Employee {
     public void setPinCode(String pinCode) { this.pinCode = pinCode; }
     public String getAddress() { return address; }
     public void setAddress(String address) { this.address = address; }
+    public Status getStatus() { return status; }
+    public void setStatus(Status status) { this.status = status == null ? Status.ACTIVE : status; }
 }

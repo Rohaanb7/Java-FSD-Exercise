@@ -1,5 +1,6 @@
 package com.training.employeemanagement.controller;
 
+import com.training.employeemanagement.common.ApiResponse;
 import com.training.employeemanagement.dto.EmployeeRequest;
 import com.training.employeemanagement.dto.EmployeeResponse;
 import com.training.employeemanagement.service.EmployeeService;
@@ -25,82 +26,88 @@ public class EmployeeController {
 
     @Operation(summary = "Create a new employee")
     @PostMapping
-    public ResponseEntity<EmployeeResponse> create(@Valid @RequestBody EmployeeRequest request) {
-        return ResponseEntity.status(HttpStatus.CREATED).body(service.createEmployee(request));
+    public ResponseEntity<ApiResponse<EmployeeResponse>> create(@Valid @RequestBody EmployeeRequest request) {
+        return ResponseEntity.status(HttpStatus.CREATED)
+                .body(ApiResponse.success("Employee created successfully", service.createEmployee(request)));
     }
 
     @Operation(summary = "Get all employees")
     @GetMapping
-    public ResponseEntity<List<EmployeeResponse>> getAll() {
-        return ResponseEntity.ok(service.getAllEmployees());
+    public ResponseEntity<ApiResponse<List<EmployeeResponse>>> getAll() {
+        return ResponseEntity.ok(ApiResponse.success("Employees fetched successfully", service.getAllEmployees()));
     }
 
     @Operation(summary = "Get an employee by ID")
     @GetMapping("/{id}")
-    public ResponseEntity<EmployeeResponse> getById(@PathVariable Integer id) {
-        return ResponseEntity.ok(service.getEmployeeById(id));
+    public ResponseEntity<ApiResponse<EmployeeResponse>> getById(@PathVariable String id) {
+        return ResponseEntity.ok(ApiResponse.success("Employee fetched successfully", service.getEmployeeById(id)));
     }
 
     @Operation(summary = "Update an employee")
     @PutMapping("/{id}")
-    public ResponseEntity<EmployeeResponse> update(@PathVariable Integer id, @Valid @RequestBody EmployeeRequest request) {
-        return ResponseEntity.ok(service.updateEmployee(id, request));
+    public ResponseEntity<ApiResponse<EmployeeResponse>> update(
+            @PathVariable String id,
+            @Valid @RequestBody EmployeeRequest request) {
+        return ResponseEntity.ok(ApiResponse.success("Employee updated successfully", service.updateEmployee(id, request)));
     }
 
     @Operation(summary = "Delete an employee")
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> delete(@PathVariable Integer id) {
+    public ResponseEntity<ApiResponse<Void>> delete(@PathVariable String id) {
         service.deleteEmployee(id);
-        return ResponseEntity.noContent().build();
+        return ResponseEntity.ok(ApiResponse.success("Employee deleted successfully", null));
     }
 
     @Operation(summary = "Filter employees by department")
     @GetMapping("/department/{department}")
-    public ResponseEntity<List<EmployeeResponse>> byDepartment(@PathVariable String department) {
-        return ResponseEntity.ok(service.getByDepartment(department));
+    public ResponseEntity<ApiResponse<List<EmployeeResponse>>> byDepartment(@PathVariable String department) {
+        return ResponseEntity.ok(ApiResponse.success("Employees fetched successfully", service.getByDepartment(department)));
     }
 
     @Operation(summary = "Filter employees by employment type")
     @GetMapping("/type/{type}")
-    public ResponseEntity<List<EmployeeResponse>> byType(@PathVariable String type) {
-        return ResponseEntity.ok(service.getByType(type));
+    public ResponseEntity<ApiResponse<List<EmployeeResponse>>> byType(@PathVariable String type) {
+        return ResponseEntity.ok(ApiResponse.success("Employees fetched successfully", service.getByType(type)));
     }
 
     @Operation(summary = "Search employees by first name")
     @GetMapping("/search")
-    public ResponseEntity<List<EmployeeResponse>> searchByFirstName(@RequestParam String firstName) {
-        return ResponseEntity.ok(service.searchByFirstName(firstName));
+    public ResponseEntity<ApiResponse<List<EmployeeResponse>>> searchByFirstName(@RequestParam String firstName) {
+        return ResponseEntity.ok(ApiResponse.success("Employees fetched successfully", service.searchByFirstName(firstName)));
     }
 
     @Operation(summary = "Get employees sorted by salary descending")
     @GetMapping("/sorted/salary")
-    public ResponseEntity<List<EmployeeResponse>> sortedBySalary() {
-        return ResponseEntity.ok(service.getAllSortedBySalaryDesc());
+    public ResponseEntity<ApiResponse<List<EmployeeResponse>>> sortedBySalary() {
+        return ResponseEntity.ok(ApiResponse.success("Employees fetched successfully", service.getAllSortedBySalaryDesc()));
     }
 
     @Operation(summary = "Find employees with salary above a threshold")
     @GetMapping("/salary-above")
-    public ResponseEntity<List<EmployeeResponse>> salaryAbove(@RequestParam Double amount) {
-        return ResponseEntity.ok(service.getBySalaryAbove(amount));
+    public ResponseEntity<ApiResponse<List<EmployeeResponse>>> salaryAbove(@RequestParam Double amount) {
+        return ResponseEntity.ok(ApiResponse.success("Employees fetched successfully", service.getBySalaryAbove(amount)));
     }
 
     @Operation(summary = "Calculate average salary by department")
     @GetMapping("/average-salary/department")
-    public ResponseEntity<Map<String, Double>> averageSalaryByDepartment() {
-        return ResponseEntity.ok(service.getAverageSalaryByDepartment());
+    public ResponseEntity<ApiResponse<Map<String, Double>>> averageSalaryByDepartment() {
+        return ResponseEntity.ok(ApiResponse.success(
+                "Average salary calculated successfully", service.getAverageSalaryByDepartment()));
     }
 
     @Operation(summary = "Get the highest-paid employee")
     @GetMapping("/highest-paid")
-    public ResponseEntity<EmployeeResponse> highestPaid() {
-        return ResponseEntity.ok(service.getHighestPaidEmployee());
+    public ResponseEntity<ApiResponse<EmployeeResponse>> highestPaid() {
+        return ResponseEntity.ok(ApiResponse.success(
+                "Highest-paid employee fetched successfully", service.getHighestPaidEmployee()));
     }
 
     @Operation(summary = "Find employees who joined between two dates")
     @GetMapping("/joined-between")
-    public ResponseEntity<List<EmployeeResponse>> joinedBetween(
+    public ResponseEntity<ApiResponse<List<EmployeeResponse>>> joinedBetween(
             @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate startDate,
             @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate endDate) {
-        return ResponseEntity.ok(service.getJoinedBetween(startDate, endDate));
+        return ResponseEntity.ok(ApiResponse.success(
+                "Employees fetched successfully", service.getJoinedBetween(startDate, endDate)));
     }
 }

@@ -64,7 +64,7 @@ public class UserService {
         user.setLastName(request.getLastName().trim());
         user.setEmail(email);
         user.setMobileNumber(request.getMobileNumber());
-        user.setStatus(request.getStatus());
+        user.setStatus(request.getStatus() != null ? request.getStatus() : Status.ACTIVE);
 
         return toResponse(userRepository.save(user));
     }

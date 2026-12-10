@@ -1,5 +1,6 @@
 package com.training.employeemanagement.dto;
 
+import com.training.employeemanagement.model.Status;
 import jakarta.validation.constraints.*;
 import java.time.LocalDate;
 import java.util.List;
@@ -63,6 +64,8 @@ public class EmployeeRequest {
     @Size(min=10,max=200,message="Address must contain 10 to 200 characters")
     private String address;
 
+    private Status status = Status.ACTIVE;
+
     public String getFirstName(){return firstName;} public void setFirstName(String v){firstName=v;}
     public String getLastName(){return lastName;} public void setLastName(String v){lastName=v;}
     public String getEmail(){return email;} public void setEmail(String v){email=v;}
@@ -78,4 +81,5 @@ public class EmployeeRequest {
     public List<String> getSkills(){return skills;} public void setSkills(List<String> v){skills=v;}
     public String getPinCode(){return pinCode;} public void setPinCode(String v){pinCode=v;}
     public String getAddress(){return address;} public void setAddress(String v){address=v;}
+    public Status getStatus(){return status;} public void setStatus(Status v){status=v;}
 }

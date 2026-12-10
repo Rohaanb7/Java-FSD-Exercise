@@ -1,10 +1,12 @@
 package com.training.employeemanagement.dto;
 
+import com.training.employeemanagement.model.Status;
+
 import java.time.LocalDate;
 import java.util.List;
 
 public record EmployeeResponse(
-        Integer employeeId,
+        String employeeId,
         String firstName,
         String lastName,
         String email,
@@ -19,5 +21,6 @@ public record EmployeeResponse(
         Integer experience,
         List<String> skills,
         String pinCode,
-        String address
+        String address,
+        Status status
 ) {}

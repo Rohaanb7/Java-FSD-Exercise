@@ -1,5 +1,6 @@
 package com.training.userregistration.controller;
 
+import com.training.userregistration.common.ApiResponse;
 import com.training.userregistration.dto.RegisterRequest;
 import com.training.userregistration.dto.UpdateUserRequest;
 import com.training.userregistration.dto.UserResponse;
@@ -24,35 +25,36 @@ public class UserController {
 
     @Operation(summary = "Register a new user")
     @PostMapping("/register")
-    public ResponseEntity<UserResponse> register(@Valid @RequestBody RegisterRequest request) {
+    public ResponseEntity<ApiResponse<UserResponse>> register(@Valid @RequestBody RegisterRequest request) {
+        UserResponse user = userService.register(request);
         return ResponseEntity.status(HttpStatus.CREATED)
-                .body(userService.register(request));
+                .body(ApiResponse.success("User registered successfully", user));
     }
 
     @Operation(summary = "Get all registered users")
     @GetMapping
-    public ResponseEntity<List<UserResponse>> getAllUsers() {
-        return ResponseEntity.ok(userService.getAllUsers());
+    public ResponseEntity<ApiResponse<List<UserResponse>>> getAllUsers() {
+        return ResponseEntity.ok(ApiResponse.success("Users fetched successfully", userService.getAllUsers()));
     }
 
     @Operation(summary = "Get a user by ID")
     @GetMapping("/{id}")
-    public ResponseEntity<UserResponse> getUserById(@PathVariable Integer id) {
-        return ResponseEntity.ok(userService.getUserById(id));
+    public ResponseEntity<ApiResponse<UserResponse>> getUserById(@PathVariable String id) {
+        return ResponseEntity.ok(ApiResponse.success("User fetched successfully", userService.getUserById(id)));
     }
 
     @Operation(summary = "Update user details")
     @PutMapping("/{id}")
-    public ResponseEntity<UserResponse> updateUser(
-            @PathVariable Integer id,
+    public ResponseEntity<ApiResponse<UserResponse>> updateUser(
+            @PathVariable String id,
             @Valid @RequestBody UpdateUserRequest request) {
-        return ResponseEntity.ok(userService.updateUser(id, request));
+        return ResponseEntity.ok(ApiResponse.success("User updated successfully", userService.updateUser(id, request)));
     }
 
     @Operation(summary = "Delete a user")
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deleteUser(@PathVariable Integer id) {
+    public ResponseEntity<ApiResponse<Void>> deleteUser(@PathVariable String id) {
         userService.deleteUser(id);
-        return ResponseEntity.noContent().build();
+        return ResponseEntity.ok(ApiResponse.success("User deleted successfully", null));
     }
 }
