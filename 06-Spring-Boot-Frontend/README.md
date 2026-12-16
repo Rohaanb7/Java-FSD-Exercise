@@ -2,6 +2,11 @@
 
 React 19 + Vite + React Router + Axios frontend for the Stage 5 Approval Workflow API (`05-Spring-Boot-Approval-Workflow-jwt`).
 
+## Live Deployment
+
+- **Frontend (Vercel):** https://java-fsd-exercise.vercel.app/
+- **Backend API (Render):** https://approval-workflow-api-yth5.onrender.com
+
 ## Architecture (HttpOnly Cookie + CSRF)
 - All API requests use `baseURL: '/api'` with `withCredentials: true` and `XSRF-TOKEN` -> `X-XSRF-TOKEN`.
 - **Local development:** `vite.config.js` proxies `/api/*` to `API_TARGET` (set in `.env` or `.env.local`), keeping cookies first-party on `http://localhost:5173`.
@@ -36,7 +41,7 @@ A `Dockerfile` and root `render.yaml` are included.
   - `SEED_SAMPLE_DATA=true` (seeds `sample-data/users.json` and `sample-data/requests.json` once if `users` is empty)
 
 ### 2. Connect & Deploy Frontend (`06-Spring-Boot-Frontend`) on Vercel
-1. Replace `https://approval-workflow-app.onrender.com` in `vercel.json` and `.env` with your Render service URL.
+1. Point `vercel.json` and `.env` to your Render service URL (`https://approval-workflow-api-yth5.onrender.com`).
 2. Push to GitHub and import the repository in Vercel with:
    - **Root Directory:** `06-Spring-Boot-Frontend`
    - **Framework Preset:** Vite
