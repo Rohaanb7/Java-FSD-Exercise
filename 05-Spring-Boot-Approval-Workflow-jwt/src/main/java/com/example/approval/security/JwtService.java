@@ -3,6 +3,7 @@ package com.example.approval.security;
 import io.jsonwebtoken.JwtException;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.security.Keys;
+import java.nio.charset.StandardCharsets;
 import java.util.Base64;
 import java.util.Date;
 import javax.crypto.SecretKey;
@@ -18,12 +19,24 @@ public class JwtService {
 
     public JwtService(@Value("${app.jwt.secret}") String secret,
                       @Value("${app.jwt.expiration-ms}") long expirationMs) {
-        byte[] raw = Base64.getDecoder().decode(secret);
+        byte[] raw = decodeSecret(secret);
         if (raw.length < 32) {
-            throw new IllegalArgumentException("JWT secret must decode to at least 32 bytes");
+            throw new IllegalArgumentException("JWT secret must be at least 32 bytes");
         }
         this.key = Keys.hmacShaKeyFor(raw);
         this.expirationMs = expirationMs;
+    }
+
+    private static byte[] decodeSecret(String secret) {
+        try {
+            byte[] decoded = Base64.getDecoder().decode(secret);
+            if (decoded.length >= 32) {
+                return decoded;
+            }
+        } catch (IllegalArgumentException ignored) {
+            // Fall through to raw UTF-8 bytes (e.g. Render generated alphanumeric secrets)
+        }
+        return secret.getBytes(StandardCharsets.UTF_8);
     }
 
     public String generateToken(UserPrincipal principal) {
